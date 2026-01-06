@@ -1,0 +1,41 @@
+.toastWrap{
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  display: grid;
+  gap: 10px;
+  z-index: 9999;
+  max-width: 360px;
+}
+
+.toastCard{
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, .12);
+  border-radius: 14px;
+  padding: 12px 12px;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, .12);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toastLeft{ display: grid; gap: 2px; }
+.toastTitle{ font-weight: 900; font-size: 13px; color: #0f172a; }
+.toastMsg{ font-weight: 700; font-size: 13px; color: rgba(15, 23, 42, .78); }
+
+.toastX{
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 10px;
+  color: rgba(15, 23, 42, .55);
+}
+.toastX:hover{ background: rgba(15, 23, 42, .06); }
+
+.toast-success{ border-left: 5px solid #2563eb; } /* mavi */
+.toast-error{ border-left: 5px solid #8b5a2b; }   /* kahve */
+.toast-info{ border-left: 5px solid #0ea5e9; }    /* açık mavi */

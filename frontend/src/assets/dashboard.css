@@ -1,0 +1,52 @@
+/* Genel iskelet */
+.dbShell{
+  min-height: 100vh;
+  display: flex;
+  background: #f3f4f6;
+}
+
+/* Sidebar alanı */
+.dbSide{
+  width: 260px;             /* istersen 240 yap */
+  flex: 0 0 260px;
+  position: relative;
+  z-index: 2;               /* sidebar üstte kalsın */
+}
+
+/* Main alan */
+.dbMain{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header sabitse bile sayfayı kaplamasın */
+.dbMain > header,
+.dbMain .header,
+.dbMain .Header{
+  position: sticky;   /* fixed yerine sticky daha temiz */
+  top: 0;
+  z-index: 5;
+}
+
+/* Eğer senin Header içinde overlay gibi bir şey varsa tıklamayı keser.
+   Bu kural, yanlışlıkla header container’ına verilen pointer-events sorunlarını engeller. */
+.dbMain > header{ pointer-events: auto; }
+
+/* İçerik (children) */
+.dbContent{
+  flex: 1;
+  min-height: 0;
+  overflow: auto;           /* sayfa kaydırma burada */
+  padding: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobilde sidebar kapalıysa */
+@media (max-width: 900px){
+  .dbSide{ width: 0; flex: 0 0 0; }
+}
